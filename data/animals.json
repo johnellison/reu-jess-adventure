@@ -1,0 +1,166 @@
+{
+  "regions": [
+    {
+      "id": "great-barrier-reef",
+      "name": "Great Barrier Reef",
+      "description": "A magical underwater world full of coral and colourful fish",
+      "color": "#00BCD4",
+      "highlightColor": "#4DD0E1"
+    },
+    {
+      "id": "tropical-north",
+      "name": "Tropical North",
+      "description": "Hot and humid beaches in far north Queensland",
+      "color": "#26A69A",
+      "highlightColor": "#4DB6AC"
+    },
+    {
+      "id": "rainforest",
+      "name": "Rainforest",
+      "description": "Dense, green jungle filled with amazing wildlife",
+      "color": "#2E7D32",
+      "highlightColor": "#43A047"
+    },
+    {
+      "id": "northern-territory",
+      "name": "Crocodile Country",
+      "description": "Wild rivers and wetlands in Australia's Top End",
+      "color": "#FF7043",
+      "highlightColor": "#FF8A65"
+    },
+    {
+      "id": "outback",
+      "name": "The Outback",
+      "description": "Australia's hot, dry, red desert centre",
+      "color": "#FF9800",
+      "highlightColor": "#FFB74D"
+    },
+    {
+      "id": "eastern-forests",
+      "name": "Eastern Forests",
+      "description": "Bushland and forests along Australia's east coast",
+      "color": "#4CAF50",
+      "highlightColor": "#66BB6A"
+    },
+    {
+      "id": "sydney-region",
+      "name": "Sydney Region",
+      "description": "Suburbs and bushland around Australia's biggest city",
+      "color": "#9C27B0",
+      "highlightColor": "#AB47BC"
+    },
+    {
+      "id": "southern-coast",
+      "name": "Southern Coast",
+      "description": "Rocky shores and tide pools along the southern beaches",
+      "color": "#3F51B5",
+      "highlightColor": "#5C6BC0"
+    }
+  ],
+  "animals": [
+    {
+      "id": "box-jellyfish",
+      "name": "Box Jellyfish",
+      "regionId": "great-barrier-reef",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Avispa_marina_%28Chironex_fleckeri%29%2C_Acuario_de_S%C3%ADdney%2C_Australia%2C_2023-02-19%2C_DD_69.jpg/640px-Avispa_marina_%28Chironex_fleckeri%29%2C_Acuario_de_S%C3%ADdney%2C_Australia%2C_2023-02-19%2C_DD_69.jpg",
+      "facts": [
+        "Box jellyfish have 24 eyes but no brain!",
+        "They can swim up to 4 miles per hour - faster than most people walk!",
+        "Their tentacles can be 3 metres long - as long as a small car!"
+      ],
+      "safetyTip": "If you see a jellyfish on the beach, don't touch it! Tell a grown-up right away. Always swim between the flags at patrolled beaches.",
+      "dangerLevel": "Very Dangerous!"
+    },
+    {
+      "id": "stonefish",
+      "name": "Stonefish",
+      "regionId": "tropical-north",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Synanceia_verrucosa_1.jpg/640px-Synanceia_verrucosa_1.jpg",
+      "facts": [
+        "Stonefish are the most venomous fish in the world!",
+        "They look exactly like rocks - that's how they got their name!",
+        "They can survive out of water for up to 24 hours!"
+      ],
+      "safetyTip": "Always wear reef shoes when walking in shallow water. Never step on rocks you can't see clearly - it might be a stonefish!",
+      "dangerLevel": "Super Dangerous!"
+    },
+    {
+      "id": "cassowary",
+      "name": "Cassowary",
+      "regionId": "rainforest",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Casuarius_casuarius_Southern_Cassowary_Papua_New_Guinea_by_Nick_Hobgood.jpg/640px-Casuarius_casuarius_Southern_Cassowary_Papua_New_Guinea_by_Nick_Hobgood.jpg",
+      "facts": [
+        "Cassowaries are the third tallest bird in the world!",
+        "They have a special helmet on their head called a casque!",
+        "Their kick is powerful enough to break bones - ouch!"
+      ],
+      "safetyTip": "If you see a cassowary, stay calm and back away slowly. Never run or try to feed them. Give them lots of space!",
+      "dangerLevel": "Dangerous!"
+    },
+    {
+      "id": "saltwater-crocodile",
+      "name": "Saltwater Crocodile",
+      "regionId": "northern-territory",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Crocodylus_porosus_qtl1.jpg/640px-Crocodylus_porosus_qtl1.jpg",
+      "facts": [
+        "Saltwater crocodiles are the largest reptiles on Earth!",
+        "They can grow up to 6 metres long - longer than a car!",
+        "Crocs have the strongest bite of any animal in the world!"
+      ],
+      "safetyTip": "Never swim in rivers or beaches in crocodile country unless there are signs saying it's safe. Stay at least 5 metres away from the water's edge.",
+      "dangerLevel": "Super Dangerous!"
+    },
+    {
+      "id": "redback-spider",
+      "name": "Redback Spider",
+      "regionId": "outback",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Latrodectus_hasselti_close.jpg/640px-Latrodectus_hasselti_close.jpg",
+      "facts": [
+        "Redback spiders have a bright red stripe on their back!",
+        "Only the female redback is dangerous to humans!",
+        "They love hiding in dark places like sheds and under outdoor furniture!"
+      ],
+      "safetyTip": "Always check under outdoor chairs and toys before sitting or picking them up. Wear gloves when moving things in the garden or shed.",
+      "dangerLevel": "Dangerous!"
+    },
+    {
+      "id": "eastern-brown-snake",
+      "name": "Eastern Brown Snake",
+      "regionId": "eastern-forests",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Pseudonaja_textilis.jpg/640px-Pseudonaja_textilis.jpg",
+      "facts": [
+        "Eastern brown snakes are the second most venomous land snakes!",
+        "They can move super fast - up to 15 kilometres per hour!",
+        "Baby brown snakes are actually more dangerous than adults!"
+      ],
+      "safetyTip": "If you see a snake, freeze like a statue and let it slither away. Never try to pick up or chase a snake. Make lots of noise when walking in bushland.",
+      "dangerLevel": "Very Dangerous!"
+    },
+    {
+      "id": "funnel-web-spider",
+      "name": "Funnel-web Spider",
+      "regionId": "sydney-region",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Atrax_robustus.jpg/640px-Atrax_robustus.jpg",
+      "facts": [
+        "Funnel-web spiders are one of the most venomous spiders in the world!",
+        "They build funnel-shaped webs in cool, moist places!",
+        "Male funnel-webs sometimes wander into houses looking for a mate!"
+      ],
+      "safetyTip": "Always shake out your shoes before putting them on. Never put your hands in places you can't see clearly. Tell a grown-up if you see one.",
+      "dangerLevel": "Very Dangerous!"
+    },
+    {
+      "id": "blue-ringed-octopus",
+      "name": "Blue-ringed Octopus",
+      "regionId": "southern-coast",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Blue-ringed_octopus_%28Hapalochlaena_maculosa%29.jpg/640px-Blue-ringed_octopus_%28Hapalochlaena_maculosa%29.jpg",
+      "facts": [
+        "Blue-ringed octopuses are only as big as a golf ball!",
+        "Their bright blue rings appear when they feel threatened!",
+        "They carry enough venom to paralyze 10 adult humans!"
+      ],
+      "safetyTip": "Never pick up shells or rocks in rock pools - a blue-ringed octopus might be hiding inside! Look but don't touch in tide pools.",
+      "dangerLevel": "Super Dangerous!"
+    }
+  ]
+}

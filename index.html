@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Australia's Dangerous Animals - A Treasure Hunt!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="title">Australia's Dangerous Animals</h1>
+        <p class="subtitle">Tap a region to discover what lives there!</p>
+        <div class="header-controls">
+            <div class="progress-counter" id="progress-counter">0 of 8 found!</div>
+            <button class="collection-btn" id="collection-btn" aria-label="View your collection">
+                My Collection
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="map-container" id="map-container">
+            <!-- Interactive Australia Map -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" class="australia-map">
+              <title>Interactive Map of Australia - Dangerous Animals</title>
+              <desc>Click on different regions of Australia to discover the dangerous animals that live there</desc>
+
+              <!-- Background ocean -->
+              <rect width="800" height="600" fill="#87CEEB" opacity="0.3"/>
+
+              <!-- Great Barrier Reef Region (Northeast coast) -->
+              <path id="great-barrier-reef"
+                    class="region"
+                    d="M580 120 L620 100 L650 120 L660 160 L650 200 L620 220 L590 200 L580 160 Z"
+                    aria-label="Great Barrier Reef - Home of the Box Jellyfish">
+                <title>Great Barrier Reef</title>
+              </path>
+
+              <!-- Tropical North Region (Far North Queensland) -->
+              <path id="tropical-north"
+                    class="region"
+                    d="M480 80 L540 60 L580 80 L580 120 L550 150 L500 140 L470 110 Z"
+                    aria-label="Tropical North - Home of the Stonefish">
+                <title>Tropical North</title>
+              </path>
+
+              <!-- Rainforest Region (Queensland rainforest) -->
+              <path id="rainforest"
+                    class="region"
+                    d="M550 150 L590 160 L600 200 L580 240 L540 250 L510 220 L520 180 Z"
+                    aria-label="Rainforest - Home of the Cassowary">
+                <title>Rainforest</title>
+              </path>
+
+              <!-- Northern Territory (Crocodile Country) -->
+              <path id="northern-territory"
+                    class="region"
+                    d="M280 60 L380 50 L420 80 L440 140 L420 200 L360 220 L300 200 L260 140 L270 90 Z"
+                    aria-label="Crocodile Country - Home of the Saltwater Crocodile">
+                <title>Crocodile Country</title>
+              </path>
+
+              <!-- Outback Region (Central Australia) -->
+              <path id="outback"
+                    class="region"
+                    d="M300 200 L420 200 L480 260 L500 340 L460 400 L380 420 L300 400 L260 340 L260 260 Z"
+                    aria-label="The Outback - Home of the Redback Spider">
+                <title>The Outback</title>
+              </path>
+
+              <!-- Eastern Forests Region -->
+              <path id="eastern-forests"
+                    class="region"
+                    d="M540 250 L580 280 L600 340 L580 400 L540 440 L500 420 L500 340 L520 280 Z"
+                    aria-label="Eastern Forests - Home of the Eastern Brown Snake">
+                <title>Eastern Forests</title>
+              </path>
+
+              <!-- Sydney Region -->
+              <path id="sydney-region"
+                    class="region"
+                    d="M560 380 L600 360 L630 380 L640 420 L620 460 L580 470 L550 440 L550 400 Z"
+                    aria-label="Sydney Region - Home of the Funnel-web Spider">
+                <title>Sydney Region</title>
+              </path>
+
+              <!-- Southern Coast Region -->
+              <path id="southern-coast"
+                    class="region"
+                    d="M380 420 L460 400 L500 420 L540 440 L550 480 L500 520 L420 530 L340 500 L320 460 L340 430 Z"
+                    aria-label="Southern Coast - Home of the Blue-ringed Octopus">
+                <title>Southern Coast</title>
+              </path>
+
+              <!-- Western Australia (decorative, not clickable for MVP) -->
+              <path d="M100 100 L260 90 L270 140 L260 260 L260 340 L300 400 L340 430 L320 460 L280 500 L200 520 L120 480 L80 400 L60 300 L70 200 L90 140 Z"
+                    fill="#BDBDBD"
+                    opacity="0.6"
+                    class="region-inactive">
+                <title>Western Australia (Coming Soon!)</title>
+              </path>
+
+              <!-- Tasmania (decorative, not clickable for MVP) -->
+              <path d="M520 540 L560 530 L580 550 L570 580 L530 590 L510 570 Z"
+                    fill="#BDBDBD"
+                    opacity="0.6"
+                    class="region-inactive">
+                <title>Tasmania (Coming Soon!)</title>
+              </path>
+
+              <!-- Region Labels -->
+              <g class="region-labels" font-family="Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="bold" text-anchor="middle" pointer-events="none">
+                <text x="615" y="160">Reef</text>
+                <text x="520" y="110">Tropical</text>
+                <text x="555" y="200">Rainforest</text>
+                <text x="350" y="130">Croc Country</text>
+                <text x="380" y="320">Outback</text>
+                <text x="550" y="340">East</text>
+                <text x="590" y="420">Sydney</text>
+                <text x="440" y="470">South Coast</text>
+              </g>
+            </svg>
+        </div>
+
+        <p class="empty-state" id="empty-state">Tap a region to start your adventure!</p>
+    </main>
+
+    <!-- Animal Card Modal -->
+    <div class="modal-overlay" id="animal-modal" hidden>
+        <div class="animal-card">
+            <button class="close-btn" id="close-modal" aria-label="Close">&times;</button>
+
+            <div class="animal-image-container">
+                <img class="animal-image" id="animal-image" src="" alt="">
+            </div>
+
+            <div class="animal-content">
+                <h2 class="animal-name" id="animal-name"></h2>
+                <span class="danger-level" id="danger-level"></span>
+
+                <div class="animal-facts">
+                    <h3>Fun Facts</h3>
+                    <ul class="facts-list" id="facts-list"></ul>
+                    <button class="audio-btn" id="speak-facts-btn" aria-label="Listen to facts">
+                        🔊 Listen
+                    </button>
+                </div>
+
+                <div class="safety-tip" id="safety-tip-section">
+                    <h3>⚠️ Safety Tip</h3>
+                    <p class="safety-text" id="safety-text"></p>
+                    <button class="audio-btn audio-btn-safety" id="speak-safety-btn" aria-label="Listen to safety tip">
+                        🔊 Listen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Collection Modal -->
+    <div class="modal-overlay" id="collection-modal" hidden>
+        <div class="collection-card">
+            <button class="close-btn" id="close-collection" aria-label="Close">&times;</button>
+            <h2 class="collection-title">My Collection</h2>
+            <p class="collection-progress" id="collection-progress"></p>
+            <div class="collection-grid" id="collection-grid">
+                <!-- Discovered animals will be added here -->
+            </div>
+            <div class="celebration" id="celebration" hidden>
+                🎉 You found them all! Amazing job! 🎉
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Made with ❤️ for Reu & Jess</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

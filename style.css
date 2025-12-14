@@ -1,0 +1,641 @@
+/* ==========================================================================
+   Australia's Dangerous Animals - Kid-Friendly Styles
+   ========================================================================== */
+
+/* CSS Custom Properties - Easy to customize colors */
+:root {
+    /* Primary colors - bright and playful */
+    --color-primary: #FF6B35;
+    --color-primary-light: #FF8C5A;
+    --color-secondary: #00A8E8;
+    --color-secondary-light: #33BBEE;
+    --color-accent: #7CB518;
+    --color-accent-light: #9ED93A;
+
+    /* Background colors */
+    --color-bg: #FFF9E6;
+    --color-bg-card: #FFFFFF;
+    --color-bg-overlay: rgba(0, 0, 0, 0.7);
+
+    /* Text colors */
+    --color-text: #2D3047;
+    --color-text-light: #5C6378;
+    --color-text-white: #FFFFFF;
+
+    /* Danger levels */
+    --color-danger: #E63946;
+    --color-very-danger: #D00000;
+    --color-super-danger: #6A040F;
+
+    /* Map region colors */
+    --color-region-default: #4ECDC4;
+    --color-region-hover: #45B7AA;
+    --color-region-discovered: #7CB518;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Touch target minimum size */
+    --touch-target: 44px;
+
+    /* Border radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+    /* Typography */
+    --font-family: 'Segoe UI', 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+    --font-size-base: 18px;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 2rem;
+    --font-size-3xl: 2.5rem;
+}
+
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: var(--font-size-base);
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.header {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: var(--color-text-white);
+    text-align: center;
+    padding: var(--spacing-md) var(--spacing-sm);
+}
+
+.title {
+    font-size: var(--font-size-2xl);
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    margin-bottom: var(--spacing-xs);
+}
+
+.subtitle {
+    font-size: var(--font-size-lg);
+    opacity: 0.95;
+}
+
+.header-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.progress-counter {
+    background: var(--color-bg-card);
+    color: var(--color-primary);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-weight: bold;
+    font-size: var(--font-size-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.collection-btn {
+    background: var(--color-accent);
+    color: var(--color-text-white);
+    border: none;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-lg);
+    font-weight: bold;
+    cursor: pointer;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    transition: transform 0.2s, background-color 0.2s;
+    box-shadow: var(--shadow-sm);
+}
+
+.collection-btn:hover,
+.collection-btn:focus {
+    background: var(--color-accent-light);
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   Main Content
+   ========================================================================== */
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-md);
+    position: relative;
+}
+
+.map-container {
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 4/3;
+    position: relative;
+}
+
+.map-container svg {
+    width: 100%;
+    height: 100%;
+}
+
+.empty-state {
+    position: absolute;
+    bottom: var(--spacing-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-secondary);
+    color: var(--color-text-white);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-lg);
+    font-weight: bold;
+    box-shadow: var(--shadow-md);
+    animation: bounce 2s infinite;
+    white-space: nowrap;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+/* ==========================================================================
+   SVG Map Styles
+   ========================================================================== */
+
+.region {
+    fill: var(--color-region-default);
+    stroke: #FFFFFF;
+    stroke-width: 2;
+    cursor: pointer;
+    transition: fill 0.3s, transform 0.2s;
+}
+
+.region:hover,
+.region:focus {
+    fill: var(--color-region-hover);
+    transform: scale(1.02);
+    transform-origin: center;
+}
+
+.region.discovered {
+    fill: var(--color-region-discovered);
+}
+
+.region.discovered::after {
+    content: '✓';
+}
+
+.region.active {
+    fill: var(--color-primary);
+    animation: pulse 0.5s;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Discovered indicator overlay */
+.discovered-marker {
+    pointer-events: none;
+    fill: var(--color-text-white);
+    font-size: 24px;
+}
+
+/* ==========================================================================
+   Modal Styles (Shared)
+   ========================================================================== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--color-bg-overlay);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-md);
+    z-index: 1000;
+    animation: fadeIn 0.3s;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.close-btn {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    background: var(--color-text);
+    color: var(--color-text-white);
+    border: none;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xl);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, transform 0.2s;
+    z-index: 10;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    background: var(--color-danger);
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Animal Card Modal
+   ========================================================================== */
+
+.animal-card {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.3s;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animal-image-container {
+    width: 100%;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.animal-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.animal-content {
+    padding: var(--spacing-md);
+}
+
+.animal-name {
+    font-size: var(--font-size-2xl);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.danger-level {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-base);
+    font-weight: bold;
+    color: var(--color-text-white);
+    margin-bottom: var(--spacing-md);
+}
+
+.danger-level.dangerous {
+    background: var(--color-danger);
+}
+
+.danger-level.very-dangerous {
+    background: var(--color-very-danger);
+}
+
+.danger-level.super-dangerous {
+    background: var(--color-super-danger);
+}
+
+.animal-facts {
+    margin-bottom: var(--spacing-md);
+}
+
+.animal-facts h3 {
+    color: var(--color-secondary);
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-sm);
+}
+
+.facts-list {
+    list-style: none;
+    padding: 0;
+}
+
+.facts-list li {
+    padding: var(--spacing-xs) 0;
+    padding-left: var(--spacing-md);
+    position: relative;
+    font-size: var(--font-size-lg);
+    line-height: 1.5;
+}
+
+.facts-list li::before {
+    content: '⭐';
+    position: absolute;
+    left: 0;
+}
+
+.audio-btn {
+    background: var(--color-secondary);
+    color: var(--color-text-white);
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-lg);
+    font-weight: bold;
+    cursor: pointer;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    transition: background-color 0.2s, transform 0.2s;
+    margin-top: var(--spacing-sm);
+}
+
+.audio-btn:hover,
+.audio-btn:focus {
+    background: var(--color-secondary-light);
+    transform: scale(1.05);
+}
+
+.audio-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.audio-btn.speaking {
+    animation: speakPulse 0.5s infinite;
+}
+
+@keyframes speakPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* ==========================================================================
+   Safety Tip Section
+   ========================================================================== */
+
+.safety-tip {
+    background: #FFF3CD;
+    border: 2px solid #FFCA28;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.safety-tip h3 {
+    color: #856404;
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-sm);
+}
+
+.safety-text {
+    font-size: var(--font-size-lg);
+    color: #856404;
+    line-height: 1.6;
+}
+
+.audio-btn-safety {
+    background: #FFC107;
+    color: #212529;
+}
+
+.audio-btn-safety:hover,
+.audio-btn-safety:focus {
+    background: #FFCA28;
+}
+
+/* ==========================================================================
+   Collection Modal
+   ========================================================================== */
+
+.collection-card {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.3s;
+}
+
+.collection-title {
+    font-size: var(--font-size-2xl);
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: var(--spacing-xs);
+}
+
+.collection-progress {
+    text-align: center;
+    font-size: var(--font-size-lg);
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.collection-item {
+    background: var(--color-bg);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    min-height: var(--touch-target);
+}
+
+.collection-item:hover,
+.collection-item:focus {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+}
+
+.collection-item.undiscovered {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.collection-item.undiscovered:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.collection-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.collection-item .item-name {
+    padding: var(--spacing-xs);
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--color-text);
+}
+
+.collection-item.undiscovered .item-name {
+    color: var(--color-text-light);
+}
+
+.celebration {
+    text-align: center;
+    font-size: var(--font-size-xl);
+    color: var(--color-accent);
+    padding: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    background: linear-gradient(135deg, #FFF9C4, #DCEDC8);
+    border-radius: var(--radius-md);
+    animation: celebrate 0.5s ease-out;
+}
+
+@keyframes celebrate {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+    background: var(--color-text);
+    color: var(--color-text-white);
+    text-align: center;
+    padding: var(--spacing-sm);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Responsive Styles
+   ========================================================================== */
+
+@media (max-width: 600px) {
+    :root {
+        --font-size-base: 16px;
+    }
+
+    .title {
+        font-size: var(--font-size-xl);
+    }
+
+    .subtitle {
+        font-size: var(--font-size-base);
+    }
+
+    .header-controls {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .animal-card {
+        max-height: 95vh;
+    }
+
+    .animal-content {
+        padding: var(--spacing-sm);
+    }
+
+    .empty-state {
+        font-size: var(--font-size-base);
+        padding: var(--spacing-xs) var(--spacing-md);
+    }
+
+    .collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (orientation: portrait) {
+    .map-container {
+        aspect-ratio: 3/4;
+    }
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.audio-error {
+    color: var(--color-danger);
+    font-size: 0.9rem;
+    margin-top: var(--spacing-xs);
+}

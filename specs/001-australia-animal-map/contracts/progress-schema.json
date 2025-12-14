@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "User Progress",
+  "description": "Schema for localStorage progress data",
+  "type": "object",
+  "required": ["discoveredRegions", "lastVisit"],
+  "properties": {
+    "discoveredRegions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "uniqueItems": true,
+      "description": "Array of discovered region IDs"
+    },
+    "lastVisit": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of last visit"
+    }
+  }
+}
