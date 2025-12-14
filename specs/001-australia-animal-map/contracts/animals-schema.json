@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Australia Dangerous Animals Data",
+  "description": "Schema for animals.json - all animal and region data for the interactive map",
+  "type": "object",
+  "required": ["regions", "animals"],
+  "properties": {
+    "regions": {
+      "type": "array",
+      "description": "Tappable regions on the Australia map",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "color", "highlightColor"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Unique identifier matching SVG path ID"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 25,
+            "description": "Display name for the region"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Kid-friendly description of the area"
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "description": "Hex color for region fill"
+          },
+          "highlightColor": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "description": "Hex color when region is active/hovered"
+          }
+        }
+      }
+    },
+    "animals": {
+      "type": "array",
+      "description": "Dangerous animals, one per region",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "regionId", "image", "facts", "safetyTip", "dangerLevel"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Unique identifier for the animal"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 30,
+            "description": "Display name for the animal"
+          },
+          "regionId": {
+            "type": "string",
+            "description": "Must match a region.id"
+          },
+          "image": {
+            "type": "string",
+            "description": "Path to animal photo (e.g., images/animals/box-jellyfish.jpg)"
+          },
+          "facts": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "description": "Fun facts for kids"
+          },
+          "safetyTip": {
+            "type": "string",
+            "maxLength": 150,
+            "description": "What to do if encountered"
+          },
+          "dangerLevel": {
+            "type": "string",
+            "enum": ["Dangerous!", "Very Dangerous!", "Super Dangerous!"],
+            "description": "Kid-friendly danger indicator"
+          }
+        }
+      }
+    }
+  }
+}
